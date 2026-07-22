@@ -4,7 +4,7 @@ load_dotenv()
 from langchain_pinecone import PineconeVectorStore
 from src.config.embeddings import embeddings
 
-def store_in_pinecoce(chunks):
+def store_in_pinecone(chunks):
     try:
 
         vector_store=PineconeVectorStore.from_documents(

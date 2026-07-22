@@ -1,6 +1,6 @@
 from langchain_community.document_loaders import WebBaseLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-from src.vectordb.vectordb import store_in_pinecoce
+from src.vectorstores.pinecone import store_in_pinecone
 from src.utils.textCleaner import clean_text
 async def load_url(url:str):
     try:
@@ -14,6 +14,6 @@ async def load_url(url:str):
                 separators=["\n\n","\n","."," ", ""]
         )
         chunks = splitter.split_documents(docs)
-        vectordb = store_in_pinecoce(chunks)
+        vectordb = store_in_pinecone(chunks)
     except Exception as a:
         print("Something error")

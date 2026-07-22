@@ -1,7 +1,7 @@
 
 from langchain_community.document_loaders import PyPDFLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-from src.vectordb.vectordb import store_in_pinecoce
+from src.vectorstores.pinecone import store_in_pinecone
 from src.utils.deletefile import delete_file
 from src.utils.textCleaner import clean_text
 def load_pdf(file_path:str):
@@ -17,7 +17,7 @@ def load_pdf(file_path:str):
             separators=["\n\n","\n","."," ", ""]
         )
         chunks = splitter.split_documents(docs)
-        vectordb = store_in_pinecoce(chunks)
+        vectordb = store_in_pinecone(chunks)
         
        
         if vectordb["status"]==True:

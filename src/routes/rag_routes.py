@@ -1,5 +1,5 @@
 from fastapi import APIRouter
-from src.schema.chat_schema import ChatRequest
+from src.schemas.chat_schema import ChatRequest
 from src.service.rag_service import mychat
 from fastapi import UploadFile,File,HTTPException
 from src.service.pdf_service import save_file

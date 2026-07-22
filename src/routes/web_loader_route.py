@@ -1,5 +1,5 @@
 from fastapi import APIRouter
-from src.schema.chat_schema import UrlSchema
+from schemas.upload_schema import UrlSchema
 from src.loaders.webloader import load_url
 webRouter = APIRouter()
 

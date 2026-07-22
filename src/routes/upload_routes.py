@@ -10,7 +10,15 @@ async def upload_file(file:UploadFile=File(...)):
         raise HTTPException(status_code=400,detail="Only PDF file allowed")
     
     file_data = await save_file(file)
-    return {
-        "message":"File uploaded Successfully",
-        "data":file_data
-    }
+    if file_data["status"]:
+        return {
+            "message":"File uploaded Successfully",
+            "data":file_data
+        }
+    
+    else:
+        return {
+            "message":"File not uploaded",
+
+        }
+

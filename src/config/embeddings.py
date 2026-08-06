@@ -1,9 +1,8 @@
-import os
-from dotenv import load_dotenv
-from langchain_huggingface import HuggingFaceEmbeddings
-load_dotenv()
-embeddings=HuggingFaceEmbeddings(
-    model_name="sentence-transformers/all-MiniLM-L6-v2"
-  
 
+from langchain_huggingface import HuggingFaceEmbeddings
+
+from src.config.settings import settings
+
+embeddings=HuggingFaceEmbeddings(
+    model_name=settings.HF_EMBEDDING_MODEL
 )

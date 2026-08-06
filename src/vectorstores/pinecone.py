@@ -1,38 +1,41 @@
 import os
-from dotenv import load_dotenv
-load_dotenv()
+from src.config.settings import settings
 from langchain_pinecone import PineconeVectorStore
 from src.config.embeddings import embeddings
+from fastapi import HTTPException
 
+vector_store =PineconeVectorStore(
+        index_name=settings.PINECONE_INDEX_NAME,
+        embedding=embeddings
+    )
 def store_in_pinecone(chunks):
     try:
 
         vector_store=PineconeVectorStore.from_documents(
             documents=chunks,
             embedding=embeddings,
-            index_name=os.getenv("PINECONE_INDEX_NAME")
+            index_name=settings.PINECONE_INDEX_NAME
         )
         return {
             "status":True
         }
     except Exception as e:
-        return {
-            "status":False
-        }
-
+        raise HTTPException(
+        status_code=500,
+        detail=f"Pinecone Error: {str(e)}"
+)
 def get_vectorstore():
-    vector_store =PineconeVectorStore(
-        index_name=os.getenv("PINECONE_INDEX_NAME"),
-        embedding=embeddings
-    )
+    
     return vector_store
 
-def get_retriver():
+def get_retriver(uuid:str):
     vectordb=get_vectorstore()
 
     retriever = vectordb.as_retriever(
-        search_type="similarity",
-        search_kwargs={"k": 3}
+        search_type="mmr",
+          search_kwargs={"k": 5,"fetch_k": 20,"filter":{
+            "uuid":uuid
+        }}
     )
 
     return retriever

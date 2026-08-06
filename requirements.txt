@@ -10,3 +10,4 @@ pypdf
 pinecone
 langchain-pinecone
 sentence-transformers
+firecrawl-py

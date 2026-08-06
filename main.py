@@ -1,3 +1,5 @@
+from dotenv import load_dotenv
+load_dotenv()
 from fastapi import FastAPI
 from src.routes.rag_routes import ragrouter
 from src.routes.upload_routes import uploadrouter

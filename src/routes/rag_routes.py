@@ -8,8 +8,8 @@ from src.vectorstores.pinecone import get_retriver
 ragrouter = APIRouter(prefix="/rag",tags=["rag"])
 
 @ragrouter.post("/chat")
-def ask_agent(data:ChatRequest):
-    retriever = get_retriver() 
+async def ask_agent(data:ChatRequest):
+    retriever = get_retriver(data.user_id) 
 
     
     

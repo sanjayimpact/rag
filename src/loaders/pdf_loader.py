@@ -4,12 +4,14 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 from src.vectorstores.pinecone import store_in_pinecone
 from src.utils.deletefile import delete_file
 from src.utils.textCleaner import clean_text
-def load_pdf(file_path:str):
+def load_pdf(file_path:str,user_id:str):
     try:
         loader = PyPDFLoader(file_path)
         docs=loader.load()
         for doc in docs:
             doc.page_content=clean_text(doc.page_content)
+            doc.metadata["user_id"] = user_id
+            doc.metadata['source'] = file_path
 
         splitter = RecursiveCharacterTextSplitter(
             chunk_size=500,
@@ -17,7 +19,7 @@ def load_pdf(file_path:str):
             separators=["\n\n","\n","."," ", ""]
         )
         chunks = splitter.split_documents(docs)
-        vectordb = store_in_pinecone(chunks)
+        vectordb = store_in_pinecone(chunks,user_id)
         
        
         if vectordb["status"]==True:

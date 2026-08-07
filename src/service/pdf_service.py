@@ -9,7 +9,7 @@ UPLOAD_DIR = "uploads"
 # ✅ Ensure directory exists
 os.makedirs(UPLOAD_DIR, exist_ok=True)
 
-async def save_file(file):
+async def save_file(file,user_id):
     
     fileid=str(uuid.uuid4())
     filename=f"{fileid}.pdf"
@@ -17,7 +17,7 @@ async def save_file(file):
     try:
         with open(file_path,"wb") as buffer:
             shutil.copyfileobj(file.file,buffer)
-        documents = load_pdf(file_path)
+        documents = load_pdf(file_path,user_id)
         
         return{
             "status":True,

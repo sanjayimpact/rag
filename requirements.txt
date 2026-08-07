@@ -2,6 +2,7 @@ langchain
 fastapi[standard]
 uvicorn
 dotenv
+langchain-groq
 langchain-huggingface
 langchain-core
 langchain-community

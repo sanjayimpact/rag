@@ -23,6 +23,10 @@ class Settings(BaseSettings):
     LANGSMITH_TRACING:bool
     LANGSMITH_ENDPOINT:str
     LANGSMITH_API_KEY:str
+    GROQ_API_KEY:str
+    GROQ_LLM_MODEL:str
+    GROQ_LLM_TEMPERATURE:float
+    GROQ_LLM_MAX_NEW_TOKENS:int
     LANGSMITH_PROJECT:str
 
 settings = Settings()

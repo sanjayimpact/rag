@@ -1,30 +1,18 @@
 from src.config.llm import AgentConfig
-from langchain_huggingface import ChatHuggingFace
+from langchain_core.prompts import ChatPromptTemplate
+from src.Prompts.Rag_prompt import RAG_PROMPT
 
 agent_config = AgentConfig()
 
-model = ChatHuggingFace(llm=agent_config.llm)
+model = agent_config.llm
+chain = RAG_PROMPT | model
+
+
 def mychat(message: str, retriever) -> str:
-    # Step 1: Retrieve context
     docs = retriever.invoke(message)
 
-    context = "\n\n".join([doc.page_content for doc in docs])
+    context = "\n\n".join(doc.page_content for doc in docs)
 
-   
-
-    # Step 2: Build prompt
-    messages = [
-        ("system", "You are a helpful AI assistant. Answer ONLY from the provided context. If not found, say 'I don't know'."),
-        ("human", f"""
-        Context:
-        {context}
-
-        Question:
-        {message}
-        """)
-    ]
-
-    # Step 3: LLM call
-    response = model.invoke(messages)
+    response = chain.invoke({"question": message, "context": context})
 
     return response.content
